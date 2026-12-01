@@ -801,7 +801,7 @@ function printInv(inv){
   if(inv.photos&&inv.photos.length){w.document.write('<h3>Photos</h3><div style="display:flex;flex-wrap:wrap;gap:8px">'+inv.photos.map(function(p){return '<img src="'+(p.url||p.data)+'" style="width:200px;height:auto;border:1px solid #ddd;border-radius:6px"/>';}).join('')+'</div>');}
   if(inv.signature){w.document.write('<h3>Customer Signature</h3><img src="'+inv.signature+'" style="max-width:320px;border:1px solid #ddd;border-radius:6px"/><p style="font-size:12px;color:#555">'+((inv.signed_by?'Signed by '+inv.signed_by:'')+(inv.signed_at?(inv.signed_by?' &middot; ':'')+new Date(inv.signed_at).toLocaleString():''))+'</p>');}
   w.document.write('</body></html>');
-  w.document.close(); w.focus(); setTimeout(function(){w.print();},300);
+  w.document.close(); (function(){var gs=Array.prototype.slice.call(w.document.images||[]);var pd=gs.filter(function(im){return !im.complete;});var fr=false;function go(){if(fr)return;fr=true;try{w.focus();w.print();}catch(e){}}if(pd.length===0){go();return;}var dn=0;pd.forEach(function(im){function tk(){if(++dn>=pd.length)go();}im.addEventListener('load',tk);im.addEventListener('error',tk);});setTimeout(go,6000);})();
 }
 
 function EstimateDetail({id,onBack,onEdit,onConvert,onDuplicate,onDelete}){
@@ -853,7 +853,7 @@ if(est.photos&&est.photos.length)w.document.write('<h3>Photos</h3><div style="di
 if(est.contract_text)w.document.write('<h3>Terms &amp; Conditions</h3><p style="white-space:pre-line;font-size:12px;color:#444">'+est.contract_text+'</p>');
 if(est.signature)w.document.write('<h3>Customer Signature</h3><img src="'+est.signature+'" style="max-width:320px;border:1px solid #ddd;border-radius:6px"/><p style="font-size:12px;color:#555">'+((est.signed_by?'Signed by '+est.signed_by:'')+(est.signed_at?(est.signed_by?' &middot; ':'')+new Date(est.signed_at).toLocaleString():''))+'</p>');
 w.document.write('<br/><hr/><p>Thank you for your business!</p></body></html>');
-w.document.close();w.print();
+w.document.close();(function(){var gs=Array.prototype.slice.call(w.document.images||[]);var pd=gs.filter(function(im){return !im.complete;});var fr=false;function go(){if(fr)return;fr=true;try{w.focus();w.print();}catch(e){}}if(pd.length===0){go();return;}var dn=0;pd.forEach(function(im){function tk(){if(++dn>=pd.length)go();}im.addEventListener('load',tk);im.addEventListener('error',tk);});setTimeout(go,6000);})();
 }
 
 return h('div',{className:'content'},
