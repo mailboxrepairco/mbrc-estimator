@@ -149,20 +149,20 @@ canvas{border:1px solid #d8e0ec;border-radius:10px;width:100%;touch-action:none;
 const {useState,useEffect,useRef,useCallback} = React;
 const h = React.createElement;
 
-// ââ SUPABASE (Estimator SaaS project â paste your project URL + anon key) ââ
+// ── SUPABASE (Estimator SaaS project — paste your project URL + anon key) ──
 // Leave these as-is to run the instant offline DEMO (no backend, no signup).
 // Paste a real project URL + anon key to switch to the live multi-tenant backend.
 const SB_URL = 'https://zzaiqaknjvueytymqeul.supabase.co';
 const SB_KEY = 'sb_publishable_pI7rLourJP2DCzX2oFzd8w__ncNr2ri';
 const DEMO_MODE = SB_URL.indexOf('YOUR-PROJECT-REF') !== -1;
 
-// ââ SPEED-TO-LEAD SMS âââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── SPEED-TO-LEAD SMS ───────────────────────────────────────────────────────
 // Paste your deployed lead-intake function URL here to send REAL texts.
 // Leave blank (or in demo mode) and the "Text back now" button just simulates,
 // showing the exact message it would send. See TWILIO-SETUP.md to go live.
 const LEAD_SMS_URL = '';
 
-// ââ OFFLINE DEMO CLIENT âââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── OFFLINE DEMO CLIENT ─────────────────────────────────────────────────────
 // A localStorage-backed stand-in for the Supabase JS client. It supports the
 // exact chain the app uses (select/insert/update/delete/eq/order/single/
 // maybeSingle/then) plus auth + a stub storage bucket, so all ~56 sb.* call
@@ -238,7 +238,7 @@ function buildDemoClient(){
   return { from: t => new QB(t), auth, storage };
 }
 
-// ââ DEMO SEED: The Mailbox Repair Co. (the live leadâpaidâreview walkthrough) â
+// ── DEMO SEED: The Mailbox Repair Co. (the live lead→paid→review walkthrough) ─
 function seedDemo(){
   const SEED_VERSION='4';
   if(localStorage.getItem('cl_demo_seed_version')===SEED_VERSION) return;
@@ -269,14 +269,14 @@ function seedDemo(){
     {id:sid('p'),company_id:CO,description:'Concrete footing',unit:'ea',price:60}
   ]);
 
-  // Leads â the front of the funnel (speed-to-lead story)
+  // Leads — the front of the funnel (speed-to-lead story)
   put('leads', [
     {id:sid('l'),company_id:CO,name:'Marcus Reed',phone:'(469) 555-0188',email:'marcus.reed@gmail.com',address:'1820 Oak Bend Dr, Plano TX',lead_source:'Google',message:'HOA says my leaning mailbox has to go. Need a quote.',status:'New',created_at:dayAgo(0)},
     {id:sid('l'),company_id:CO,name:'Tanya Brooks',phone:'(214) 555-0162',email:'tbrooks@outlook.com',address:'905 Meadow Ln, Frisco TX',lead_source:'Facebook',message:'Car backed into my mailbox. Want a decorative one this time.',status:'Contacted',created_at:dayAgo(1)},
     {id:sid('l'),company_id:CO,name:'Derek Salas',phone:'(972) 555-0117',email:'dsalas@gmail.com',address:'3340 Birchwood Ct, McKinney TX',lead_source:'Nextdoor',message:'Door fell off the box, just needs a hinge fix.',status:'Qualified',created_at:dayAgo(2)}
   ]);
 
-  // Customers â converted leads + existing book
+  // Customers — converted leads + existing book
   const custWon=sid('c'), custInv=sid('c'), custEst=sid('c');
   put('customers', [
     {id:custWon,company_id:CO,name:'Linda Cho',phone:'(214) 555-0199',email:'lindacho@gmail.com',address:'77 Crestview Dr, Allen TX',lead_source:'Referral',stage:'Won',follow_up_date:null,created_at:dayAgo(20)},
@@ -284,7 +284,7 @@ function seedDemo(){
     {id:custEst,company_id:CO,name:'Tanya Brooks',phone:'(214) 555-0162',email:'tbrooks@outlook.com',address:'905 Meadow Ln, Frisco TX',lead_source:'Facebook',stage:'Quoted',follow_up_date:dateIn(2),created_at:dayAgo(1)}
   ]);
 
-  // Estimates â one Approved (became invoice), one Sent (open), one Draft
+  // Estimates — one Approved (became invoice), one Sent (open), one Draft
   const estWon=sid('e'), invPaid=sid('i'), invOpen=sid('i');
   put('estimates', [
     {id:estWon,company_id:CO,customer_name:'Linda Cho',customer_phone:'(214) 555-0199',customer_email:'lindacho@gmail.com',customer_address:'77 Crestview Dr, Allen TX',
@@ -295,7 +295,7 @@ function seedDemo(){
       items:[{description:'Standard Mailbox Replacement',qty:1,price:285}],tax_rate:8.25,status:'Draft',invoice_id:null,created_at:dayAgo(3)}
   ]);
 
-  // Invoices â one PAID (closes the loop), one open
+  // Invoices — one PAID (closes the loop), one open
   put('invoices', [
     {id:invPaid,company_id:CO,customer_name:'Linda Cho',customer_email:'lindacho@gmail.com',
       items:[{description:'Decorative / Cast-Aluminum Mailbox',qty:1,price:650},{description:'Concrete footing',qty:1,price:60}],tax_rate:8.25,status:'Paid',due_date:dateAgo(5),paid_at:dayAgo(7),created_at:dayAgo(16)},
@@ -303,7 +303,7 @@ function seedDemo(){
       items:[{description:'Standard Mailbox Replacement',qty:1,price:285}],tax_rate:8.25,status:'Unpaid',due_date:dateIn(7),paid_at:null,created_at:dayAgo(2)}
   ]);
 
-  // Jobs â one complete (with the paid job), feeds reviews
+  // Jobs — one complete (with the paid job), feeds reviews
   put('jobs', [
     {id:sid('j'),company_id:CO,customer_name:'Linda Cho',address:'77 Crestview Dr, Allen TX',invoice_id:invPaid,
       status:'complete',assigned_to:'demo-owner',assigned_to_name:'Jr',scheduled_date:dateAgo(8),deposit_paid:true,created_at:dayAgo(16)},
@@ -328,10 +328,10 @@ function resetDemo(){
 if(DEMO_MODE){ seedDemo(); }
 const sb = DEMO_MODE ? buildDemoClient() : supabase.createClient(SB_URL, SB_KEY);
 
-// ââ MULTI-TENANT STATE ââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── MULTI-TENANT STATE ──────────────────────────────────────────────────────
 // Every company shares one database; each row is stamped with company_id and
 // Row-Level Security guarantees a user only ever sees their own company's data.
-let CURRENT_CO = null;   // logged-in user's company_id â stamped on every insert
+let CURRENT_CO = null;   // logged-in user's company_id — stamped on every insert
 let COMPANY    = null;   // full company row: {id,name,accent,logo_url,jobs_enabled,...}
 function applyBranding(co){
   COMPANY = co || null;
@@ -344,12 +344,12 @@ function coName(){ return (COMPANY && COMPANY.name) || 'Your Company'; }
 function coContactLine(){ if(!COMPANY) return ''; return [COMPANY.phone,COMPANY.email,COMPANY.website].filter(Boolean).join('   \u2022   '); }
 function coPrintHeader(){ var logo=(COMPANY&&COMPANY.logo_url)||''; var line=coContactLine(); return (logo?('<img src="'+logo+'" alt="logo" style="max-height:70px;margin-bottom:8px"/><br/>'):'')+'<h1 style="margin:4px 0">'+coName()+'</h1>'+(line?('<div style="color:#555;font-size:13px;margin-bottom:6px">'+line+'</div>'):'')+'<hr/>'; }
 
-// Google review link â where customers leave a star rating.
+// Google review link — where customers leave a star rating.
 // Paste your Google Business review short link below (looks like https://g.page/r/XXXXXXXX/review).
 var REVIEW_LINK = 'https://g.page/r/CToYJos0msJWEAE/review';
 function reviewLink(){ return (COMPANY && COMPANY.review_url) || REVIEW_LINK; }
 
-// ââ HELPERS âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── HELPERS ───────────────────────────────────────────────────────────────
 const fmt = n => '$' + (Number(n)||0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const today = () => new Date().toISOString().split('T')[0];
 const uid = () => Math.random().toString(36).slice(2,10);
@@ -405,7 +405,7 @@ if(t.includes('heic')||t.includes('heif')||t===''||t==='application/octet-stream
 try{
 const converted=await heic2any({blob:file,toType:'image/jpeg',quality:0.9});
 srcFile=Array.isArray(converted)?converted[0]:converted;
-}catch(e){ srcFile=file; } // not HEIC or failed â use original
+}catch(e){ srcFile=file; } // not HEIC or failed — use original
 }
 }
 const blob=await resizeImage(srcFile,1280,0.72);
@@ -479,7 +479,7 @@ h('div',{className:'card-title'},'Photos ('+photos.length+')'),
 h('div',{style:{marginBottom:10}},
 h('input',{className:'input',placeholder:'Caption (optional)',value:caption,onChange:e=>setCaption(e.target.value),style:{marginBottom:8}}),
 h('input',{ref:fileRef,type:'file',accept:'image/*',multiple:true,onChange:onFile,style:{display:'none'}}),
-h('button',{className:'btn btn-primary btn-block',onClick:()=>fileRef.current&&fileRef.current.click(),disabled:uploading},uploading?('Uploading'+(prog?' '+prog:'')+'...'):'ð· Add Photos')
+h('button',{className:'btn btn-primary btn-block',onClick:()=>fileRef.current&&fileRef.current.click(),disabled:uploading},uploading?('Uploading'+(prog?' '+prog:'')+'...'):'📷 Add Photos')
 ),
 photos.length===0?h('div',{className:'empty',style:{padding:'16px'}},h('div',null,'No photos attached')):
 h('div',{className:'photo-grid'},
@@ -493,7 +493,7 @@ h('button',{className:'btn btn-danger btn-sm',style:{marginTop:4,padding:'2px 8p
 );
 }
 
-// ââ DEFAULT PRICE LIST ââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── DEFAULT PRICE LIST ────────────────────────────────────────────────────
 // Starter list shown only until a company adds its own services in Settings.
 const DEFAULT_PRICES = [
 {id:uid(),description:'Standard Service Call',unit:'job',price:150},
@@ -502,7 +502,7 @@ const DEFAULT_PRICES = [
 {id:uid(),description:'Emergency Service Fee',unit:'ea',price:75},
 ];
 
-// ââ DASHBOARD âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── DASHBOARD ─────────────────────────────────────────────────────────────
 function Dashboard({onNav}){
 const [stats,setStats]=useState({estimates:0,invoices:0,customers:0,revenue:0,pending:0,followups:[]});
 const [loading,setLoading]=useState(true);
@@ -528,7 +528,7 @@ if(loading) return h('div',{className:'content'},h('div',{className:'loading'},'
 
 return h('div',{className:'content'},
 stats.followups.length>0 && h('div',null,
-stats.followups.map(f=>h('div',{key:f.id,className:'followup-alert'},'ð Follow-up due: '+f.name))
+stats.followups.map(f=>h('div',{key:f.id,className:'followup-alert'},'📅 Follow-up due: '+f.name))
 ),
 h('div',{className:'stats-grid'},
 h('div',{className:'stat-box'},h('div',{className:'stat-num'},stats.estimates),h('div',{className:'stat-label'},'Estimates')),
@@ -554,8 +554,8 @@ h('div',{style:{fontSize:13,color:'#64748b',lineHeight:1.6}},
 );
 }
 
-// ââ ESTIMATE FORM âââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
-// ââ SAVED LINE ITEMS (auto-remember + autocomplete) âââââââââââââââââââââââ
+// ── ESTIMATE FORM ─────────────────────────────────────────────────────────
+// ── SAVED LINE ITEMS (auto-remember + autocomplete) ───────────────────────
 async function rememberItems(items){
 try{
 const {data}=await sb.from('line_item_templates').select('id,description');
@@ -581,7 +581,7 @@ onBlur:()=>setTimeout(()=>setOpen(false),160)}),
 matches.length?h('div',{className:'ac-list'},
 matches.map((t,k)=>h('div',{key:k,className:'ac-item',onMouseDown:e=>{e.preventDefault();onPick(t);setOpen(false);}},
 h('span',null,t.description),
-h('span',{style:{color:'#64748b',fontSize:12,whiteSpace:'nowrap'}},(t.unit?t.unit+' Â· ':'')+fmt(t.price))
+h('span',{style:{color:'#64748b',fontSize:12,whiteSpace:'nowrap'}},(t.unit?t.unit+' · ':'')+fmt(t.price))
 ))
 ):null
 );
@@ -651,7 +651,7 @@ setSaving(false);
 
 return h('div',{className:'content'},
 h('div',{className:'section-header'},
-h('button',{className:'btn btn-ghost btn-sm',onClick:onBack},'â Back'),
+h('button',{className:'btn btn-ghost btn-sm',onClick:onBack},'← Back'),
 h('h2',{className:'section-title'},form.id?'Edit Estimate':'New Estimate')
 ),
 
@@ -689,8 +689,8 @@ form.items.map((item,i)=>h('div',{key:item.id,style:{borderBottom:'1px solid #e6
 h('div',{className:'item-ctrl'},
 h('span',{style:{fontSize:12,color:'#94a3b8',fontWeight:600}},'Item '+(i+1)),
 h('div',{className:'mv'},
-h('button',{className:'btn btn-ghost btn-sm',onClick:()=>moveItem(i,-1),disabled:i===0,title:'Move up'},'â²'),
-h('button',{className:'btn btn-ghost btn-sm',onClick:()=>moveItem(i,1),disabled:i===form.items.length-1,title:'Move down'},'â¼')
+h('button',{className:'btn btn-ghost btn-sm',onClick:()=>moveItem(i,-1),disabled:i===0,title:'Move up'},'▲'),
+h('button',{className:'btn btn-ghost btn-sm',onClick:()=>moveItem(i,1),disabled:i===form.items.length-1,title:'Move down'},'▼')
 )
 ),
 h('div',{className:'line-item-row'},
@@ -698,7 +698,7 @@ h(ItemDesc,{value:item.description,templates:prices,onChange:v=>setItem(i,'descr
 h('input',{className:'input',placeholder:'Qty',type:'number',value:item.qty,onChange:e=>setItem(i,'qty',e.target.value)}),
 h('input',{className:'input',placeholder:'Unit',value:item.unit,onChange:e=>setItem(i,'unit',e.target.value)}),
 h('input',{className:'input',placeholder:'Price',type:'number',value:item.price,onChange:e=>setItem(i,'price',e.target.value)}),
-h('button',{className:'btn btn-danger btn-sm',onClick:()=>removeItem(i),style:{padding:'6px 8px'}},'Ã')
+h('button',{className:'btn btn-danger btn-sm',onClick:()=>removeItem(i),style:{padding:'6px 8px'}},'×')
 ),
 h('textarea',{className:'input',placeholder:'Description',value:item.notes||'',onInput:e=>{setItem(i,'notes',e.target.value);e.target.style.height='auto';e.target.style.height=e.target.scrollHeight+'px';},ref:el=>{if(el){el.style.height='auto';el.style.height=el.scrollHeight+'px';}},rows:2,style:{marginTop:4,fontSize:12,resize:'none',overflow:'hidden',minHeight:38,lineHeight:1.4}})
 )),
@@ -713,7 +713,7 @@ h('div',{style:{display:'flex',alignItems:'center',justifyContent:'flex-end',gap
 'Total price: $',
 h('input',{className:'input',type:'number',placeholder:'auto',value:form.total_override==null?'':form.total_override,onChange:e=>setF('total_override',e.target.value),style:{width:110,textAlign:'right'}})
 ),
-h('div',{style:{fontSize:11,color:'#94a3b8',marginTop:2}},ov?'Manual total â tax ignored, customer sees this one price':'Leave blank to total the line items automatically'),
+h('div',{style:{fontSize:11,color:'#94a3b8',marginTop:2}},ov?'Manual total — tax ignored, customer sees this one price':'Leave blank to total the line items automatically'),
 h('div',{style:{marginTop:6,fontSize:18,color:'#047857',fontWeight:700}},'Total: '+fmt(total))
 )
 ),
@@ -721,7 +721,7 @@ h('div',{style:{marginTop:6,fontSize:18,color:'#047857',fontWeight:700}},'Total:
 h('div',{className:'card'},
 h('label',{style:{display:'flex',alignItems:'center',gap:10,cursor:'pointer',fontSize:14}},
 h('input',{type:'checkbox',checked:!!form.hide_pricing,onChange:e=>setF('hide_pricing',e.target.checked),style:{width:18,height:18}}),
-h('span',null,h('strong',null,'Hide line-item pricing'),h('div',{style:{fontSize:12,color:'#64748b',marginTop:2}},'Customer sees only the descriptions and the grand total â no Qty, Price, or per-line Total.'))
+h('span',null,h('strong',null,'Hide line-item pricing'),h('div',{style:{fontSize:12,color:'#64748b',marginTop:2}},'Customer sees only the descriptions and the grand total — no Qty, Price, or per-line Total.'))
 )
 ),
 
@@ -739,7 +739,7 @@ h('textarea',{className:'input',rows:3,value:form.notes,onChange:e=>setF('notes'
 
 h('div',{className:'card'},
 h('div',{className:'card-title'},'Terms & Conditions (optional)'),
-h('textarea',{className:'input',rows:4,value:form.contract_text||'',onChange:e=>setF('contract_text',e.target.value),placeholder:'Payment terms, warranty, cancellation policy â shown to the customer on the estimate.'})
+h('textarea',{className:'input',rows:4,value:form.contract_text||'',onChange:e=>setF('contract_text',e.target.value),placeholder:'Payment terms, warranty, cancellation policy — shown to the customer on the estimate.'})
 ),
 
 h('button',{className:'btn btn-primary btn-block',onClick:save,disabled:saving},saving?'Saving...':'Save Estimate'),
@@ -766,7 +766,7 @@ h('div',{className:'list-item-amount'},fmt(p.price))
 );
 }
 
-// ââ ESTIMATE DETAIL âââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── ESTIMATE DETAIL ───────────────────────────────────────────────────────
 function printInv(inv){
   var money=function(n){return '$'+((Number(n)||0)).toFixed(2);};
   var items=(inv.items||[]);
@@ -858,12 +858,12 @@ w.document.close();(function(){var gs=Array.prototype.slice.call(w.document.imag
 
 return h('div',{className:'content'},
 h('div',{className:'section-header'},
-h('button',{className:'btn btn-ghost btn-sm',onClick:onBack},'â Back'),
+h('button',{className:'btn btn-ghost btn-sm',onClick:onBack},'← Back'),
 h('div',{style:{display:'flex',gap:6}},
 h('button',{className:'btn btn-ghost btn-sm',onClick:onEdit},'Edit'),
 h('button',{className:'btn btn-ghost btn-sm',onClick:()=>onDuplicate(est)},'Duplicate'),
 h('button',{className:'btn btn-danger btn-sm',onClick:()=>onDelete(est)},'Delete'),
-h('button',{className:'btn btn-success btn-sm',onClick:()=>onConvert(est)},'â Invoice')
+h('button',{className:'btn btn-success btn-sm',onClick:()=>onConvert(est)},'→ Invoice')
 )
 ),
 
@@ -894,7 +894,7 @@ h('div',{style:{display:'flex',justifyContent:'space-between'}},
 h('div',{style:{fontSize:14,fontWeight:500}},item.description,item.notes?h('div',{style:{fontSize:12,fontWeight:400,color:'#64748b',whiteSpace:'pre-line',marginTop:2}},item.notes):null),
 est.hide_pricing?null:h('div',{style:{fontSize:14,color:'#047857',fontWeight:600}},fmt((Number(item.qty)||1)*(Number(item.price)||0)))
 ),
-est.hide_pricing?null:h('div',{style:{fontSize:12,color:'#64748b'}},item.qty+' '+item.unit+' Ã '+fmt(item.price))
+est.hide_pricing?null:h('div',{style:{fontSize:12,color:'#64748b'}},item.qty+' '+item.unit+' × '+fmt(item.price))
 )),
 h('div',{style:{textAlign:'right'}},
 (ov||est.hide_pricing)?null:h('div',{style:{fontSize:13,color:'#64748b'}},'Subtotal: '+fmt(sub)),
@@ -904,26 +904,26 @@ h('div',{style:{fontSize:20,fontWeight:700,color:'#047857'}},'Total: '+fmt(total
 ),
 est.notes&&h('div',{className:'card'},h('div',{className:'card-title'},'Notes'),h('div',{style:{fontSize:14}},est.notes)),
 est.contract_text&&h('div',{className:'card'},h('div',{className:'card-title'},'Terms & Conditions'),h('div',{style:{fontSize:13,whiteSpace:'pre-line',color:'#475569'}},est.contract_text)),
-est.signature&&h('div',{className:'card'},h('div',{className:'card-title'},'Customer Signature'),h('img',{src:est.signature,style:{maxWidth:'100%',border:'1px solid #e2e8f0',borderRadius:6,marginTop:4}}),h('div',{style:{fontSize:12,color:'#64748b',marginTop:6}},(est.signed_by?'Signed by '+est.signed_by:'')+(est.signed_at?(est.signed_by?' Â· ':'')+new Date(est.signed_at).toLocaleString():''))),
+est.signature&&h('div',{className:'card'},h('div',{className:'card-title'},'Customer Signature'),h('img',{src:est.signature,style:{maxWidth:'100%',border:'1px solid #e2e8f0',borderRadius:6,marginTop:4}}),h('div',{style:{fontSize:12,color:'#64748b',marginTop:6}},(est.signed_by?'Signed by '+est.signed_by:'')+(est.signed_at?(est.signed_by?' · ':'')+new Date(est.signed_at).toLocaleString():''))),
 h(DocPhotos,{table:'estimates',doc:est})
 ),
 
 tab==='send'&&h('div',null,
 h('div',{className:'alert alert-info'},'Send this estimate to your customer'),
-h('div',{className:'send-option',onClick:sendSMS},h('div',{className:'send-icon'},'ð¬'),h('div',null,h('div',{className:'send-label'},'Text Message'),h('div',{className:'send-sub'},est.customer_phone))),
-h('div',{className:'send-option',onClick:sendEmail},h('div',{className:'send-icon'},'ð§'),h('div',null,h('div',{className:'send-label'},'Email'),h('div',{className:'send-sub'},est.customer_email))),
-h('div',{className:'send-option',onClick:sendWA},h('div',{className:'send-icon'},'ð±'),h('div',null,h('div',{className:'send-label'},'WhatsApp'),h('div',{className:'send-sub'},'Open WhatsApp'))),
-h('div',{className:'send-option',onClick:copyLink},h('div',{className:'send-icon'},'ð'),h('div',null,h('div',{className:'send-label'},'Copy Link'),h('div',{className:'send-sub'},shareUrl.slice(0,40)+'...')))
+h('div',{className:'send-option',onClick:sendSMS},h('div',{className:'send-icon'},'💬'),h('div',null,h('div',{className:'send-label'},'Text Message'),h('div',{className:'send-sub'},est.customer_phone))),
+h('div',{className:'send-option',onClick:sendEmail},h('div',{className:'send-icon'},'📧'),h('div',null,h('div',{className:'send-label'},'Email'),h('div',{className:'send-sub'},est.customer_email))),
+h('div',{className:'send-option',onClick:sendWA},h('div',{className:'send-icon'},'📱'),h('div',null,h('div',{className:'send-label'},'WhatsApp'),h('div',{className:'send-sub'},'Open WhatsApp'))),
+h('div',{className:'send-option',onClick:copyLink},h('div',{className:'send-icon'},'🔗'),h('div',null,h('div',{className:'send-label'},'Copy Link'),h('div',{className:'send-sub'},shareUrl.slice(0,40)+'...')))
 ),
 
 tab==='print'&&h('div',null,
-h('button',{className:'btn btn-primary btn-block',onClick:printEst},'ð¨ï¸ Open Print View'),
+h('button',{className:'btn btn-primary btn-block',onClick:printEst},'🖨️ Open Print View'),
 h('div',{className:'alert alert-info',style:{marginTop:12}},'Opens a clean printable version in a new tab')
 )
 );
 }
 
-// ââ ESTIMATES LIST ââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── ESTIMATES LIST ────────────────────────────────────────────────────────
 function EstimatesList({onNew,onSelect}){
 const [estimates,setEstimates]=useState([]);
 const [loading,setLoading]=useState(true);
@@ -946,7 +946,7 @@ h('button',{className:'btn btn-primary btn-sm',onClick:onNew},'+ New')
 h('div',{style:{display:'flex',gap:4,overflowX:'auto',marginBottom:12,paddingBottom:2}},
 statuses.map(s=>h('button',{key:s,className:'btn btn-sm '+(filter===s?'btn-primary':'btn-ghost'),onClick:()=>setFilter(s),style:{flexShrink:0}},s))
 ),
-filtered.length===0?h('div',{className:'empty'},h('div',{className:'empty-icon'},'ð'),h('div',null,'No estimates yet'),h('button',{className:'btn btn-primary',style:{marginTop:12},onClick:onNew},'Create First Estimate')):
+filtered.length===0?h('div',{className:'empty'},h('div',{className:'empty-icon'},'📋'),h('div',null,'No estimates yet'),h('button',{className:'btn btn-primary',style:{marginTop:12},onClick:onNew},'Create First Estimate')):
 filtered.map(e=>h('div',{key:e.id,className:'list-item',onClick:()=>onSelect(e.id)},
 h('div',{style:{display:'flex',alignItems:'center',gap:10}},
 (e.photos&&e.photos.length&&(e.photos[0].url||e.photos[0].data))?h('img',{src:(e.photos[0].url||e.photos[0].data),style:{width:48,height:48,borderRadius:8,objectFit:'cover',flexShrink:0,background:'#e2e8f0'}}):null,
@@ -964,7 +964,7 @@ h('div',{style:{fontSize:11,color:'#64748b',marginTop:2}},e.date)
 );
 }
 
-// ââ INVOICE FORM ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── INVOICE FORM ──────────────────────────────────────────────────────────
 function InvoiceForm({invoice,estimate,onSave,onBack}){
 const base=estimate?{
 number:'INV-'+Date.now().toString().slice(-4),
@@ -1020,7 +1020,7 @@ await sb.from('jobs').insert({
 company_id:CURRENT_CO,
 estimate_id:estimate.id,
 invoice_id:result.data.id,
-title:(estimate.customer_name||'Job')+' â '+result.data.number,
+title:(estimate.customer_name||'Job')+' — '+result.data.number,
 customer_name:estimate.customer_name,
 customer_phone:estimate.customer_phone,
 customer_address:estimate.customer_address,
@@ -1040,7 +1040,7 @@ setSaving(false);
 
 return h('div',{className:'content'},
 h('div',{className:'section-header'},
-h('button',{className:'btn btn-ghost btn-sm',onClick:onBack},'â Back'),
+h('button',{className:'btn btn-ghost btn-sm',onClick:onBack},'← Back'),
 h('h2',{className:'section-title'},form.id?'Edit Invoice':'New Invoice')
 ),
 estimate&&h('div',{className:'alert alert-info'},'Converting from estimate '+estimate.number),
@@ -1068,8 +1068,8 @@ h('button',{className:'btn btn-ghost btn-sm',onClick:()=>setShowPriceList(true)}
 h('div',{className:'item-ctrl'},
 h('span',{style:{fontSize:12,color:'#94a3b8',fontWeight:600}},'Item '+(i+1)),
 h('div',{className:'mv'},
-h('button',{className:'btn btn-ghost btn-sm',onClick:()=>moveItemF(i,-1),disabled:i===0,title:'Move up'},'â²'),
-h('button',{className:'btn btn-ghost btn-sm',onClick:()=>moveItemF(i,1),disabled:i===((form.items||[]).length-1),title:'Move down'},'â¼')
+h('button',{className:'btn btn-ghost btn-sm',onClick:()=>moveItemF(i,-1),disabled:i===0,title:'Move up'},'▲'),
+h('button',{className:'btn btn-ghost btn-sm',onClick:()=>moveItemF(i,1),disabled:i===((form.items||[]).length-1),title:'Move down'},'▼')
 )
 ),
 h('div',{className:'line-item-row'},
@@ -1077,7 +1077,7 @@ h(ItemDesc,{value:item.description,templates:prices,onChange:v=>setItemF(i,{desc
 h('input',{className:'input',placeholder:'Qty',type:'number',value:item.qty,onChange:e=>setItemF(i,{qty:e.target.value})}),
 h('input',{className:'input',placeholder:'Unit',value:item.unit,onChange:e=>setItemF(i,{unit:e.target.value})}),
 h('input',{className:'input',placeholder:'$',type:'number',value:item.price,onChange:e=>setItemF(i,{price:e.target.value})}),
-h('button',{className:'btn btn-danger btn-sm',onClick:()=>setF('items',form.items.filter((_,idx)=>idx!==i)),style:{padding:'6px 8px'}},'Ã')
+h('button',{className:'btn btn-danger btn-sm',onClick:()=>setF('items',form.items.filter((_,idx)=>idx!==i)),style:{padding:'6px 8px'}},'×')
 )
 )),
 h('button',{className:'btn btn-ghost btn-sm btn-block',onClick:()=>setF('items',[...form.items,{id:uid(),description:'',qty:1,unit:'job',price:'',notes:''}])},'+Add Item'),
@@ -1085,7 +1085,7 @@ h('div',{style:{display:'flex',alignItems:'center',justifyContent:'flex-end',gap
 'Total price: $',
 h('input',{className:'input',type:'number',placeholder:'auto',value:form.total_override==null?'':form.total_override,onChange:e=>setF('total_override',e.target.value),style:{width:110,textAlign:'right'}})
 ),
-h('div',{style:{fontSize:11,color:'#94a3b8',marginTop:2,textAlign:'right'}},ov?'Manual total â tax ignored, customer sees this one price':'Leave blank to total the line items automatically'),
+h('div',{style:{fontSize:11,color:'#94a3b8',marginTop:2,textAlign:'right'}},ov?'Manual total — tax ignored, customer sees this one price':'Leave blank to total the line items automatically'),
 h('div',{style:{textAlign:'right',marginTop:8}},
 (ov?null:h('div',{style:{color:'#64748b',fontSize:13}},'Subtotal: '+fmt(sub))),
 (!ov&&tax>0)&&h('div',{style:{color:'#64748b',fontSize:13}},'Tax ('+form.tax_rate+'%): '+fmt(tax)),
@@ -1096,7 +1096,7 @@ h('div',{style:{fontSize:20,fontWeight:700,color:'#047857'}},'Total: '+fmt(total
 h('div',{className:'card'},
 h('label',{style:{display:'flex',alignItems:'center',gap:10,cursor:'pointer',fontSize:14}},
 h('input',{type:'checkbox',checked:!!form.hide_pricing,onChange:e=>setF('hide_pricing',e.target.checked),style:{width:18,height:18}}),
-h('span',null,h('strong',null,'Hide line-item pricing'),h('div',{style:{fontSize:12,color:'#64748b',marginTop:2}},'Customer sees only the descriptions and the amount due â no Qty, Price, or per-line Total.'))
+h('span',null,h('strong',null,'Hide line-item pricing'),h('div',{style:{fontSize:12,color:'#64748b',marginTop:2}},'Customer sees only the descriptions and the amount due — no Qty, Price, or per-line Total.'))
 )
 ),
 
@@ -1119,7 +1119,7 @@ h('div',{className:'list-item-amount'},fmt(p.price))
 );
 }
 
-// ââ INVOICES LIST âââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── INVOICES LIST ─────────────────────────────────────────────────────────
 function InvoicesList({onNew,onSelect}){
 const [invoices,setInvoices]=useState([]);
 const [loading,setLoading]=useState(true);
@@ -1141,7 +1141,7 @@ h('button',{className:'btn btn-primary btn-sm',onClick:onNew},'+ New')
 h('div',{style:{display:'flex',gap:4,overflowX:'auto',marginBottom:12}},
 ['All','Unpaid','Paid','Overdue'].map(s=>h('button',{key:s,className:'btn btn-sm '+(filter===s?'btn-primary':'btn-ghost'),onClick:()=>setFilter(s),style:{flexShrink:0}},s))
 ),
-filtered.length===0?h('div',{className:'empty'},h('div',{className:'empty-icon'},'ð§¾'),h('div',null,'No invoices yet')):
+filtered.length===0?h('div',{className:'empty'},h('div',{className:'empty-icon'},'🧾'),h('div',null,'No invoices yet')):
 filtered.map(inv=>h('div',{key:inv.id,className:'list-item',onClick:()=>onSelect(inv.id)},
 h('div',null,
 h('div',{className:'list-item-title'},inv.customer_name||'No customer'),
@@ -1156,7 +1156,7 @@ h('div',{style:{fontSize:11,color:'#64748b'}},inv.due_date?'Due: '+inv.due_date:
 );
 }
 
-// ââ INVOICE DETAIL ââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── INVOICE DETAIL ────────────────────────────────────────────────────────
 function InvoiceDetail({id,onBack,onEdit,onDelete}){
 const [inv,setInv]=useState(null);
 const [tab,setTab]=useState('details');
@@ -1179,9 +1179,9 @@ const sendSMS=()=>window.open('sms:'+inv.customer_phone+'?body=Hi '+inv.customer
 const sendEmail=()=>{var _b='Hi '+inv.customer_name+',\n\nYour invoice is ready. Total: '+fmt(total)+'\n\nView here: '+shareUrl+(inv.payment_link?'\n\nPay here: '+inv.payment_link:'')+'\n\nThank you!';var _s='Invoice '+inv.number+' - '+coName();window.location.href='mailto:'+(inv.customer_email||'')+'?subject='+encodeURIComponent(_s)+'&body='+encodeURIComponent(_b);};
 const copyLink=()=>{navigator.clipboard&&navigator.clipboard.writeText(shareUrl);alert('Link copied!')};
 
-const reviewMsg='Hi '+inv.customer_name+', thank you for choosing '+coName()+'! It would mean a lot if you could leave us a quick review â it really helps our small business: '+reviewLink();
+const reviewMsg='Hi '+inv.customer_name+', thank you for choosing '+coName()+'! It would mean a lot if you could leave us a quick review — it really helps our small business: '+reviewLink();
 const reviewSMS=()=>window.open('sms:'+inv.customer_phone+'?body='+encodeURIComponent(reviewMsg));
-const reviewEmail=()=>{var _b='Hi '+inv.customer_name+',\n\nThank you for choosing '+coName()+'! It would mean a lot if you could leave us a quick review â it really helps our small business:\n\n'+reviewLink()+'\n\nWe appreciate you!\n'+coName();var _s='Thanks from '+coName()+' â quick favor?';window.location.href='mailto:'+(inv.customer_email||'')+'?subject='+encodeURIComponent(_s)+'&body='+encodeURIComponent(_b);};
+const reviewEmail=()=>{var _b='Hi '+inv.customer_name+',\n\nThank you for choosing '+coName()+'! It would mean a lot if you could leave us a quick review — it really helps our small business:\n\n'+reviewLink()+'\n\nWe appreciate you!\n'+coName();var _s='Thanks from '+coName()+' — quick favor?';window.location.href='mailto:'+(inv.customer_email||'')+'?subject='+encodeURIComponent(_s)+'&body='+encodeURIComponent(_b);};
 
 async function markPaid(){
 await sb.from('invoices').update({status:'Paid',paid_at:Date.now()}).eq('id',id);
@@ -1190,11 +1190,11 @@ setInv(v=>({...v,status:'Paid',paid_at:Date.now()}));
 
 return h('div',{className:'content'},
 h('div',{className:'section-header'},
-h('button',{className:'btn btn-ghost btn-sm',onClick:onBack},'â Back'),
+h('button',{className:'btn btn-ghost btn-sm',onClick:onBack},'← Back'),
 h('div',{style:{display:'flex',gap:6}},
 h('button',{className:'btn btn-ghost btn-sm',onClick:onEdit},'Edit'),h('button',{className:'btn btn-ghost btn-sm',onClick:function(){printInv(inv);}},'Print / PDF'),
 h('button',{className:'btn btn-danger btn-sm',onClick:()=>onDelete(inv)},'Delete'),
-inv.status!=='Paid'&&h('button',{className:'btn btn-success btn-sm',onClick:markPaid},'â Mark Paid')
+inv.status!=='Paid'&&h('button',{className:'btn btn-success btn-sm',onClick:markPaid},'✓ Mark Paid')
 )
 ),
 h('div',{className:'tab-bar'},
@@ -1221,7 +1221,7 @@ h('div',{style:{display:'flex',justifyContent:'space-between'}},
 h('div',{style:{fontSize:14}},item.description,item.notes?h('div',{style:{fontSize:12,fontWeight:400,color:'#64748b',whiteSpace:'pre-line',marginTop:2}},item.notes):null),
 inv.hide_pricing?null:h('div',{style:{color:'#047857',fontWeight:600}},fmt((Number(item.qty)||1)*(Number(item.price)||0)))
 ),
-inv.hide_pricing?null:h('div',{style:{fontSize:12,color:'#64748b'}},item.qty+' '+item.unit+' Ã '+fmt(item.price))
+inv.hide_pricing?null:h('div',{style:{fontSize:12,color:'#64748b'}},item.qty+' '+item.unit+' × '+fmt(item.price))
 )),
 h('div',{style:{textAlign:'right'}},
 (ov||inv.hide_pricing)?null:h('div',{style:{color:'#64748b',fontSize:13}},'Subtotal: '+fmt(sub)),
@@ -1233,28 +1233,28 @@ inv.payment_link&&h('div',{className:'card'},
 h('div',{className:'card-title'},'Payment Link'),
 h('a',{href:inv.payment_link,target:'_blank',style:{color:'#2563eb',fontSize:14,wordBreak:'break-all'}},inv.payment_link)
 ),
-inv.signature&&h('div',{className:'card'},h('div',{className:'card-title'},'Customer Signature'),h('img',{src:inv.signature,style:{maxWidth:'100%',border:'1px solid #e2e8f0',borderRadius:6,marginTop:4}}),h('div',{style:{fontSize:12,color:'#64748b',marginTop:6}},(inv.signed_by?'Signed by '+inv.signed_by:'')+(inv.signed_at?(inv.signed_by?' Â· ':'')+new Date(inv.signed_at).toLocaleString():''))),
+inv.signature&&h('div',{className:'card'},h('div',{className:'card-title'},'Customer Signature'),h('img',{src:inv.signature,style:{maxWidth:'100%',border:'1px solid #e2e8f0',borderRadius:6,marginTop:4}}),h('div',{style:{fontSize:12,color:'#64748b',marginTop:6}},(inv.signed_by?'Signed by '+inv.signed_by:'')+(inv.signed_at?(inv.signed_by?' · ':'')+new Date(inv.signed_at).toLocaleString():''))),
 h(DocPhotos,{table:'invoices',doc:inv})
 ),
 
 tab==='send'&&h('div',null,
 h('div',{className:'alert alert-info'},'Send invoice to customer'),
-h('div',{className:'send-option',onClick:sendSMS},h('div',{className:'send-icon'},'ð¬'),h('div',null,h('div',{className:'send-label'},'Text Message'),h('div',{className:'send-sub'},inv.customer_phone))),
-h('div',{className:'send-option',onClick:sendEmail},h('div',{className:'send-icon'},'ð§'),h('div',null,h('div',{className:'send-label'},'Email'),h('div',{className:'send-sub'},inv.customer_email))),
-h('div',{className:'send-option',onClick:copyLink},h('div',{className:'send-icon'},'ð'),h('div',null,h('div',{className:'send-label'},'Copy Link'),h('div',{className:'send-sub'},'Share invoice link'))),
-h('div',{className:'alert alert-info',style:{marginTop:16}},'â­ Ask for a review'+(inv.status==='Paid'?' (this invoice is paid â great time!)':'')),
-h('div',{className:'send-option',onClick:reviewSMS},h('div',{className:'send-icon'},'â­'),h('div',null,h('div',{className:'send-label'},'Review Request â Text'),h('div',{className:'send-sub'},inv.customer_phone||'No phone on file'))),
-h('div',{className:'send-option',onClick:reviewEmail},h('div',{className:'send-icon'},'â­'),h('div',null,h('div',{className:'send-label'},'Review Request â Email'),h('div',{className:'send-sub'},inv.customer_email||'No email on file')))
+h('div',{className:'send-option',onClick:sendSMS},h('div',{className:'send-icon'},'💬'),h('div',null,h('div',{className:'send-label'},'Text Message'),h('div',{className:'send-sub'},inv.customer_phone))),
+h('div',{className:'send-option',onClick:sendEmail},h('div',{className:'send-icon'},'📧'),h('div',null,h('div',{className:'send-label'},'Email'),h('div',{className:'send-sub'},inv.customer_email))),
+h('div',{className:'send-option',onClick:copyLink},h('div',{className:'send-icon'},'🔗'),h('div',null,h('div',{className:'send-label'},'Copy Link'),h('div',{className:'send-sub'},'Share invoice link'))),
+h('div',{className:'alert alert-info',style:{marginTop:16}},'⭐ Ask for a review'+(inv.status==='Paid'?' (this invoice is paid — great time!)':'')),
+h('div',{className:'send-option',onClick:reviewSMS},h('div',{className:'send-icon'},'⭐'),h('div',null,h('div',{className:'send-label'},'Review Request — Text'),h('div',{className:'send-sub'},inv.customer_phone||'No phone on file'))),
+h('div',{className:'send-option',onClick:reviewEmail},h('div',{className:'send-icon'},'⭐'),h('div',null,h('div',{className:'send-label'},'Review Request — Email'),h('div',{className:'send-sub'},inv.customer_email||'No email on file')))
 ),
 
 tab==='print'&&h('div',null,
-h('button',{className:'btn btn-primary btn-block',onClick:function(){printInv(inv);}},'ð¨ï¸ Open Print View'),
+h('button',{className:'btn btn-primary btn-block',onClick:function(){printInv(inv);}},'🖨️ Open Print View'),
 h('div',{className:'alert alert-info',style:{marginTop:12}},'Opens a clean printable invoice in a new tab')
 )
 );
 }
 
-// ââ CUSTOMERS âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── CUSTOMERS ─────────────────────────────────────────────────────────────
 function Customers(){
 const [customers,setCustomers]=useState([]);
 const [loading,setLoading]=useState(true);
@@ -1284,7 +1284,7 @@ if(loading) return h('div',{className:'content'},h('div',{className:'loading'},'
 
 if(showForm) return h('div',{className:'content'},
 h('div',{className:'section-header'},
-h('button',{className:'btn btn-ghost btn-sm',onClick:()=>setShowForm(false)},'â Back'),
+h('button',{className:'btn btn-ghost btn-sm',onClick:()=>setShowForm(false)},'← Back'),
 h('h2',{className:'section-title'},form.id?'Edit Customer':'New Customer')
 ),
 h('div',{className:'card'},
@@ -1306,7 +1306,7 @@ h('div',{className:'section-header'},
 h('h2',{className:'section-title'},'Customers ('+customers.length+')'),
 h('button',{className:'btn btn-primary btn-sm',onClick:()=>{setForm({name:'',phone:'',email:'',address:'',city:'',state:'TX',notes:'',stage:'Lead',lead_source:'',follow_up_date:''});setShowForm(true)}},'+ New')
 ),
-customers.length===0?h('div',{className:'empty'},h('div',{className:'empty-icon'},'ð¥'),h('div',null,'No customers yet')):
+customers.length===0?h('div',{className:'empty'},h('div',{className:'empty-icon'},'👥'),h('div',null,'No customers yet')):
 customers.map(c=>h('div',{key:c.id,className:'list-item',onClick:()=>{setForm(c);setShowForm(true)}},
 h('div',null,
 h('div',{className:'list-item-title'},c.name),
@@ -1318,7 +1318,7 @@ h('div',{style:{fontSize:12,color:'#64748b',textAlign:'right'}},c.lead_source||'
 );
 }
 
-// ââ REPORTS âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── REPORTS ───────────────────────────────────────────────────────────────
 function Reports(){
 const [data,setData]=useState(null);
 const [loading,setLoading]=useState(true);
@@ -1394,7 +1394,7 @@ h('div',{style:{fontSize:13,color:'#1d4ed8',fontWeight:600}},cnt+' leads')
 );
 }
 
-// ââ PRICE LIST MANAGER ââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── PRICE LIST MANAGER ────────────────────────────────────────────────────
 function PriceListManager(){
 const [prices,setPrices]=useState([]);
 const [loading,setLoading]=useState(true);
@@ -1427,7 +1427,7 @@ if(loading) return h('div',{className:'content'},h('div',{className:'loading'},'
 
 if(showForm) return h('div',{className:'content'},
 h('div',{className:'section-header'},
-h('button',{className:'btn btn-ghost btn-sm',onClick:()=>setShowForm(false)},'â Back'),
+h('button',{className:'btn btn-ghost btn-sm',onClick:()=>setShowForm(false)},'← Back'),
 h('h2',{className:'section-title'},form.id?'Edit Item':'New Price Item')
 ),
 h('div',{className:'card'},
@@ -1448,13 +1448,13 @@ h('div',null,h('div',{className:'list-item-title'},p.description),h('div',{class
 h('div',{style:{display:'flex',gap:6,alignItems:'center'}},
 h('div',{className:'list-item-amount'},fmt(p.price)),
 h('button',{className:'btn btn-ghost btn-sm',onClick:()=>{setForm(p);setShowForm(true)}},'Edit'),
-h('button',{className:'btn btn-danger btn-sm',onClick:()=>del(p.id)},'Ã')
+h('button',{className:'btn btn-danger btn-sm',onClick:()=>del(p.id)},'×')
 )
 ))
 );
 }
 
-// ââ LOGIN âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── LOGIN ─────────────────────────────────────────────────────────────────
 function Login(){
 const [mode,setMode]=useState('signin');
 const [email,setEmail]=useState('');
@@ -1485,11 +1485,11 @@ setBusy(false);
 return h('div',{className:'login-wrap'},
 h('div',{className:'login-card'},
 h('div',{className:'login-logo'},'Estimator'),
-h('div',{className:'login-sub'},'Estimates Â· Invoices Â· Jobs'),
+h('div',{className:'login-sub'},'Estimates · Invoices · Jobs'),
 mode==='signup'&&h('div',{className:'form-group'},h('label',{className:'label'},'Name'),h('input',{className:'input',value:name,onChange:e=>setName(e.target.value),placeholder:'Your name'})),
 mode==='signup'&&h('div',{className:'form-group'},h('label',{className:'label'},'Company Code'),h('input',{className:'input',value:code,onChange:e=>setCode(e.target.value),placeholder:'e.g. ACME24',style:{textTransform:'uppercase'}})),
 h('div',{className:'form-group'},h('label',{className:'label'},'Email'),h('input',{className:'input',type:'email',value:email,onChange:e=>setEmail(e.target.value),placeholder:'you@example.com'})),
-h('div',{className:'form-group'},h('label',{className:'label'},'Password'),h('input',{className:'input',type:'password',value:pw,onChange:e=>setPw(e.target.value),placeholder:'â¢â¢â¢â¢â¢â¢â¢â¢',onKeyDown:e=>{if(e.key==='Enter')submit()}})),
+h('div',{className:'form-group'},h('label',{className:'label'},'Password'),h('input',{className:'input',type:'password',value:pw,onChange:e=>setPw(e.target.value),placeholder:'••••••••',onKeyDown:e=>{if(e.key==='Enter')submit()}})),
 msg&&h('div',{className:'alert alert-info'},msg),
 h('button',{className:'btn btn-primary btn-block',onClick:submit,disabled:busy},busy?'...':(mode==='signin'?'Sign In':'Create Account')),
 h('button',{className:'btn btn-ghost btn-block',style:{marginTop:8},onClick:()=>{setMode(mode==='signin'?'signup':'signin');setMsg('')}},mode==='signin'?'Need an account? Sign Up':'Have an account? Sign In')
@@ -1497,7 +1497,7 @@ h('button',{className:'btn btn-ghost btn-block',style:{marginTop:8},onClick:()=>
 );
 }
 
-// ââ JOBS LIST âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── JOBS LIST ─────────────────────────────────────────────────────────────
 function JobsList({profile,onSelect}){
 const [jobs,setJobs]=useState([]);
 const [loading,setLoading]=useState(true);
@@ -1518,12 +1518,12 @@ h('div',{className:'section-header'},h('h2',{className:'section-title'},'Jobs'))
 h('div',{style:{display:'flex',gap:4,overflowX:'auto',marginBottom:12,paddingBottom:2}},
 filters.map(s=>h('button',{key:s,className:'btn btn-sm '+(filter===s?'btn-primary':'btn-ghost'),onClick:()=>setFilter(s),style:{flexShrink:0}},flabel[s]))
 ),
-filtered.length===0?h('div',{className:'empty'},h('div',{className:'empty-icon'},'ð§'),h('div',null,'No jobs here'),h('div',{style:{fontSize:12,marginTop:6}},'Jobs appear when an estimate is converted to an invoice.')):
+filtered.length===0?h('div',{className:'empty'},h('div',{className:'empty-icon'},'🔧'),h('div',null,'No jobs here'),h('div',{style:{fontSize:12,marginTop:6}},'Jobs appear when an estimate is converted to an invoice.')):
 filtered.map(j=>h('div',{key:j.id,className:'list-item',onClick:()=>onSelect(j.id)},
 h('div',null,
 h('div',{className:'list-item-title'},j.title||j.customer_name||'Job'),
 h('div',{className:'list-item-sub'},j.customer_address||j.customer_phone||''),
-h('div',{style:{marginTop:4,display:'flex',gap:6,alignItems:'center',flexWrap:'wrap'}},jobStatusBadge(j.status),j.assigned_to_name&&h('span',{style:{fontSize:11,color:'#64748b'}},'â '+j.assigned_to_name))
+h('div',{style:{marginTop:4,display:'flex',gap:6,alignItems:'center',flexWrap:'wrap'}},jobStatusBadge(j.status),j.assigned_to_name&&h('span',{style:{fontSize:11,color:'#64748b'}},'→ '+j.assigned_to_name))
 ),
 h('div',{style:{textAlign:'right'}},
 h('div',{className:'list-item-amount'},fmt(j.amount)),
@@ -1533,7 +1533,7 @@ j.scheduled_date&&h('div',{style:{fontSize:11,color:'#64748b',marginTop:2}},j.sc
 );
 }
 
-// ââ JOB DETAIL ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── JOB DETAIL ────────────────────────────────────────────────────────────
 function JobDetail({id,profile,onBack}){
 const [job,setJob]=useState(null);
 const [photos,setPhotos]=useState([]);
@@ -1598,7 +1598,7 @@ const canUpload=isMgr||job.assigned_to===profile.id;
 
 return h('div',{className:'content'},
 h('div',{className:'section-header'},
-h('button',{className:'btn btn-ghost btn-sm',onClick:onBack},'â Back'),
+h('button',{className:'btn btn-ghost btn-sm',onClick:onBack},'← Back'),
 jobStatusBadge(job.status)
 ),
 h('div',{className:'card'},
@@ -1613,12 +1613,12 @@ isMgr&&h('div',{className:'card'},
 h('div',{className:'card-title'},'Job Management'),
 h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:10}},
 h('div',{style:{fontSize:14}},'Deposit paid'),
-h('button',{className:'btn btn-sm '+(job.deposit_paid?'btn-success':'btn-ghost'),onClick:toggleDeposit},job.deposit_paid?'â Paid':'Mark Paid')
+h('button',{className:'btn btn-sm '+(job.deposit_paid?'btn-success':'btn-ghost'),onClick:toggleDeposit},job.deposit_paid?'✓ Paid':'Mark Paid')
 ),
 job.deposit_paid?h('div',{className:'form-group'},
 h('label',{className:'label'},'Assign to'),
 h('select',{className:'input',value:job.assigned_to||'',onChange:e=>assignTo(e.target.value)},
-h('option',{value:''},'â Select crew â'),
+h('option',{value:''},'— Select crew —'),
 crew.map(c=>h('option',{key:c.id,value:c.id},(c.name||'(no name)')+' ('+c.role+')'))
 )
 ):h('div',{className:'alert alert-warn'},'Mark the deposit paid to assign this job.'),
@@ -1642,9 +1642,9 @@ h('textarea',{className:'input',rows:3,defaultValue:job.work_instructions||'',on
 ),
 h('div',{className:'form-group'},
 h('label',{className:'label'},'PM notes (internal only)'),
-h('textarea',{className:'input',rows:2,defaultValue:job.pm_notes||'',onBlur:e=>setJobField('pm_notes',e.target.value),placeholder:'Private notes â not shown to crew'})
+h('textarea',{className:'input',rows:2,defaultValue:job.pm_notes||'',onBlur:e=>setJobField('pm_notes',e.target.value),placeholder:'Private notes — not shown to crew'})
 ),
-mapsUrl&&h('a',{className:'btn btn-ghost btn-block',href:mapsUrl,target:'_blank'},'ð Open in Maps')
+mapsUrl&&h('a',{className:'btn btn-ghost btn-block',href:mapsUrl,target:'_blank'},'📍 Open in Maps')
 ),
 
 !isMgr&&job.assigned_to===profile.id&&h('div',{className:'card'},
@@ -1658,7 +1658,7 @@ job.work_instructions&&h('div',{style:{marginTop:10}},
 h('div',{className:'label'},'Instructions'),
 h('div',{style:{fontSize:13,whiteSpace:'pre-line',color:'#334155'}},job.work_instructions)
 ),
-mapsUrl&&h('a',{className:'btn btn-ghost btn-block',style:{marginTop:10},href:mapsUrl,target:'_blank'},'ð Open in Maps')
+mapsUrl&&h('a',{className:'btn btn-ghost btn-block',style:{marginTop:10},href:mapsUrl,target:'_blank'},'📍 Open in Maps')
 ),
 
 h('div',{className:'card'},
@@ -1669,15 +1669,15 @@ h('div',{style:{display:'flex',flexWrap:'wrap',gap:4,marginBottom:8}},
 ),
 h('input',{className:'input',placeholder:'Caption (optional)',value:caption,onChange:e=>setCaption(e.target.value),style:{marginBottom:8}}),
 h('input',{ref:fileRef,type:'file',accept:'image/*',capture:'environment',onChange:onFile,style:{display:'none'}}),
-h('button',{className:'btn btn-primary btn-block',onClick:()=>fileRef.current&&fileRef.current.click(),disabled:uploading},uploading?'Uploading...':'ð· Add Photo ('+phase+')')
+h('button',{className:'btn btn-primary btn-block',onClick:()=>fileRef.current&&fileRef.current.click(),disabled:uploading},uploading?'Uploading...':'📷 Add Photo ('+phase+')')
 ),
-photos.length===0?h('div',{className:'empty',style:{padding:'20px'}},h('div',{className:'empty-icon'},'ð·'),h('div',null,'No photos yet')):
+photos.length===0?h('div',{className:'empty',style:{padding:'20px'}},h('div',{className:'empty-icon'},'📷'),h('div',null,'No photos yet')):
 h('div',{className:'photo-grid'},
 photos.map(p=>h('div',{key:p.id,className:'photo-card'},
 h('span',{className:'photo-phase'},p.phase),
 h('img',{src:p.url,alt:p.caption||'',loading:'lazy'}),
 h('div',{className:'photo-meta'},
-(p.caption?p.caption+' Â· ':'')+(p.uploaded_by_name||''),
+(p.caption?p.caption+' · ':'')+(p.uploaded_by_name||''),
 (isMgr||p.uploaded_by===profile.id)&&h('button',{className:'btn btn-danger btn-sm',style:{marginTop:4,padding:'2px 8px'},onClick:()=>delPhoto(p)},'Delete')
 )
 ))
@@ -1686,7 +1686,7 @@ h('div',{className:'photo-meta'},
 );
 }
 
-// ââ TEAM (owner only) âââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── TEAM (owner only) ─────────────────────────────────────────────────────
 function Team({profile}){
 const [people,setPeople]=useState([]);
 const [loading,setLoading]=useState(true);
@@ -1715,7 +1715,7 @@ h('select',{className:'input',value:p.role,onChange:e=>setRole(p.id,e.target.val
 );
 }
 
-// ââ LEADS ââ front of the funnel: speed-to-lead â qualify â convert âââââââââ
+// ── LEADS ── front of the funnel: speed-to-lead → qualify → convert ─────────
 function Leads(){
 const [leads,setLeads]=useState([]);
 const [loading,setLoading]=useState(true);
@@ -1729,7 +1729,7 @@ function smsBody(ld){
   const co=((COMPANY&&COMPANY.name)||'us').replace(/\.+$/,'');
   const first=(ld.name||'there').split(/\s+/)[0];
   return 'Hi '+first+', this is '+co+'. Thanks for reaching out'+(ld.message?(' about "'+ld.message+'"'):'')+
-    '. I can take a look â what time works best for a quick quote? Reply STOP to opt out.';
+    '. I can take a look — what time works best for a quick quote? Reply STOP to opt out.';
 }
 async function textBack(ld){
   if(!ld.phone){alert('No phone number on this lead.');return;}
@@ -1738,7 +1738,7 @@ async function textBack(ld){
   try{
     if(DEMO_MODE||!LEAD_SMS_URL){
       await sb.from('leads').update({status:'Contacted'}).eq('id',ld.id);
-      alert('â¡ Speed-to-lead (demo)\n\nWould text '+ld.phone+':\n\n'+body+'\n\nPaste your lead-intake URL + Twilio keys to send for real (see TWILIO-SETUP.md).');
+      alert('⚡ Speed-to-lead (demo)\n\nWould text '+ld.phone+':\n\n'+body+'\n\nPaste your lead-intake URL + Twilio keys to send for real (see TWILIO-SETUP.md).');
     } else {
       const res=await fetch(LEAD_SMS_URL,{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({messages:[{kind:'lead',to:ld.phone,body}]})});
@@ -1746,7 +1746,7 @@ async function textBack(ld){
       const r=(out.results&&out.results[0])||{};
       if(r.status==='error') throw new Error(r.error||'send failed');
       await sb.from('leads').update({status:'Contacted'}).eq('id',ld.id);
-      alert(out.simulated?'Sent (simulated â Twilio keys not set on the server yet).':'â Texted '+ld.phone+' back.');
+      alert(out.simulated?'Sent (simulated — Twilio keys not set on the server yet).':'✅ Texted '+ld.phone+' back.');
     }
     load();
   }catch(e){alert('Could not send: '+e.message);}
@@ -1759,29 +1759,29 @@ load();
 }catch(e){alert(e.message);}setBusy('');}
 if(loading) return h('div',{className:'content'},h('div',{className:'loading'},'Loading...'));
 return h('div',{className:'content'},
-h('div',{className:'section-header'},h('h2',{className:'section-title'},'ð¯ Leads'),
+h('div',{className:'section-header'},h('h2',{className:'section-title'},'🎯 Leads'),
 h('span',{className:'list-item-sub'},leads.filter(l=>l.status!=='Converted').length+' open')),
 leads.length?leads.map(ld=>h('div',{key:ld.id,className:'card',style:{marginBottom:12}},
 h('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'flex-start',gap:8}},
 h('div',null,
 h('div',{className:'list-item-title'},ld.name),
-h('div',{className:'list-item-sub'},ld.phone+(ld.email?' Â· '+ld.email:'')),
+h('div',{className:'list-item-sub'},ld.phone+(ld.email?' · '+ld.email:'')),
 ld.address&&h('div',{className:'list-item-sub'},ld.address)
 ),
 h('div',{style:{textAlign:'right'}},badge(ld.status),ld.lead_source&&h('div',{className:'list-item-sub',style:{marginTop:4}},'via '+ld.lead_source))
 ),
-ld.message&&h('div',{style:{marginTop:8,fontSize:14,opacity:.85}},'â'+ld.message+'â'),
+ld.message&&h('div',{style:{marginTop:8,fontSize:14,opacity:.85}},'“'+ld.message+'”'),
 h('div',{style:{display:'flex',gap:8,marginTop:12,flexWrap:'wrap'}},
-ld.status==='New'&&h('button',{className:'btn btn-primary btn-sm',disabled:busy===ld.id,onClick:()=>textBack(ld)},busy===ld.id?'...':'â¡ Text back now'),
+ld.status==='New'&&h('button',{className:'btn btn-primary btn-sm',disabled:busy===ld.id,onClick:()=>textBack(ld)},busy===ld.id?'...':'⚡ Text back now'),
 ld.status==='New'&&h('button',{className:'btn btn-ghost btn-sm',disabled:busy===ld.id,onClick:()=>setStatus(ld.id,'Contacted')},'Mark Contacted'),
 (ld.status==='New'||ld.status==='Contacted')&&h('button',{className:'btn btn-ghost btn-sm',disabled:busy===ld.id,onClick:()=>setStatus(ld.id,'Qualified')},'Mark Qualified'),
-ld.status!=='Converted'&&h('button',{className:'btn btn-primary btn-sm',disabled:busy===ld.id,onClick:()=>convert(ld)},busy===ld.id?'...':'Convert to Customer â')
+ld.status!=='Converted'&&h('button',{className:'btn btn-primary btn-sm',disabled:busy===ld.id,onClick:()=>convert(ld)},busy===ld.id?'...':'Convert to Customer →')
 )
 )):h('div',{className:'card'},'No leads yet.')
 );
 }
 
-// ââ MAIN APP ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── MAIN APP ──────────────────────────────────────────────────────────────
 function App({profile,company,onLogout}){
 const isMgr=profile.role==='owner'||profile.role==='manager';
 const jobsOn=!company||company.jobs_enabled!==false;
@@ -1865,16 +1865,16 @@ h(JobDetail,{id:view.id,profile,onBack:()=>setView(null)})
 }
 
 const allTabs=[
-{id:'dashboard',label:'ð  Home',roles:['owner','manager'],show:true},
-{id:'leads',label:'ð¯ Leads',roles:['owner','manager'],show:true},
-{id:'estimates',label:'ð Estimates',roles:['owner','manager'],show:true},
-{id:'invoices',label:'ð§¾ Invoices',roles:['owner','manager'],show:true},
-{id:'customers',label:'ð¥ Customers',roles:['owner','manager'],show:true},
-{id:'jobs',label:'ð§ Jobs',roles:['owner','manager','crew'],show:jobsOn},
-{id:'reports',label:'ð Reports',roles:['owner','manager'],show:true},
-{id:'pricelist',label:'ð² Prices',roles:['owner','manager'],show:true},
-{id:'team',label:'ð¡ï¸ Team',roles:['owner'],show:true},
-{id:'platform',label:'ð¢ Platform',roles:['owner','manager','crew'],show:!!profile.is_platform},
+{id:'dashboard',label:'🏠 Home',roles:['owner','manager'],show:true},
+{id:'leads',label:'🎯 Leads',roles:['owner','manager'],show:true},
+{id:'estimates',label:'📋 Estimates',roles:['owner','manager'],show:true},
+{id:'invoices',label:'🧾 Invoices',roles:['owner','manager'],show:true},
+{id:'customers',label:'👥 Customers',roles:['owner','manager'],show:true},
+{id:'jobs',label:'🔧 Jobs',roles:['owner','manager','crew'],show:jobsOn},
+{id:'reports',label:'📊 Reports',roles:['owner','manager'],show:true},
+{id:'pricelist',label:'💲 Prices',roles:['owner','manager'],show:true},
+{id:'team',label:'🛡️ Team',roles:['owner'],show:true},
+{id:'platform',label:'🏢 Platform',roles:['owner','manager','crew'],show:!!profile.is_platform},
 ];
 const tabs=allTabs.filter(t=>t.show&&t.roles.includes(profile.role));
 const coName=(company&&company.name)||'Estimator';
@@ -1897,8 +1897,8 @@ tabs.map(t=>h('button',{key:t.id,className:'nav-tab'+(tab===t.id?' active':''),o
 )
 ),
 DEMO_MODE&&h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8,flexWrap:'wrap',padding:'8px 16px',background:'rgba(234,106,30,.12)',borderBottom:'1px solid rgba(234,106,30,.35)',fontSize:13}},
-h('span',null,'ð§° Demo mode â sample data for The Mailbox Repair Co. Nothing is saved to a server. Click around freely.'),
-h('button',{className:'btn btn-ghost btn-sm',onClick:resetDemo},'âº Reset demo')
+h('span',null,'🧰 Demo mode — sample data for The Mailbox Repair Co. Nothing is saved to a server. Click around freely.'),
+h('button',{className:'btn btn-ghost btn-sm',onClick:resetDemo},'↺ Reset demo')
 ),
 tab==='dashboard'&&isMgr&&h(Dashboard,{onNav:navigate}),
 tab==='leads'&&isMgr&&h(Leads,null),
@@ -1913,7 +1913,7 @@ tab==='platform'&&profile.is_platform&&h(Platform,{profile})
 );
 }
 
-// ââ PLATFORM (reseller only) â create companies + see join codes âââââââââââ
+// ── PLATFORM (reseller only) — create companies + see join codes ───────────
 function StatusQuick({est}){
 const [st,setSt]=useState(est.status||'Draft');
 const [busy,setBusy]=useState(false);
@@ -1950,7 +1950,7 @@ function up(k,v){ setCo(c=>({...(c||{}),[k]:v})); }
 function onLogo(e){ const f=e.target.files&&e.target.files[0]; if(!f)return; const rd=new FileReader(); rd.onload=()=>{ const img=new Image(); img.onload=()=>{ const max=256; let w=img.width,hh=img.height; if(w>=hh){ if(w>max){hh=Math.round(hh*max/w);w=max;} } else { if(hh>max){w=Math.round(w*max/hh);hh=max;} } const cv=document.createElement('canvas'); cv.width=w;cv.height=hh; cv.getContext('2d').drawImage(img,0,0,w,hh); up('logo_url',cv.toDataURL('image/png')); }; img.src=rd.result; }; rd.readAsDataURL(f); }
 async function save(){ if(!co||!profile.company_id){setMsg('No company to save.');return;} setBusy(true);setMsg(''); const patch={name:co.name,accent:co.accent,logo_url:co.logo_url||null,phone:co.phone||null,email:co.email||null,website:co.website||null}; const r=await sb.from('companies').update(patch).eq('id',profile.company_id).select().single(); setBusy(false); if(r.error){setMsg('Error: '+r.error.message);} else {setMsg('Saved.'); applyBranding(r.data); setCo(r.data);} }
 return h('div',{className:'card',style:{marginBottom:16}},
-h('h3',{style:{marginTop:0}},'Company Profile â logo & info shown on estimates/invoices'),
+h('h3',{style:{marginTop:0}},'Company Profile — logo & info shown on estimates/invoices'),
 h('div',{style:{display:'flex',alignItems:'center',gap:12,marginBottom:12}},
 (co&&co.logo_url)?h('img',{src:co.logo_url,alt:'logo',style:{height:56,borderRadius:8,border:'1px solid #e5e7eb'}}):h('div',{style:{height:56,width:56,borderRadius:8,background:'#f1f5f9',display:'flex',alignItems:'center',justifyContent:'center',color:'#94a3b8',fontSize:11}},'No logo'),
 h('label',{className:'btn btn-ghost btn-sm',style:{cursor:'pointer'}},'Upload logo',h('input',{type:'file',accept:'image/*',onChange:onLogo,style:{display:'none'}})),
@@ -1984,14 +1984,14 @@ try{
 const code=genCode(form.name);
 const r=await sb.from('companies').insert({name:form.name.trim(),accent:form.accent,jobs_enabled:form.jobs_enabled,join_code:code}).select().single();
 if(r.error)throw r.error;
-setMsg('Created â'+form.name.trim()+'â. Company code: '+code+' â share it so their team can sign up.');
+setMsg('Created “'+form.name.trim()+'”. Company code: '+code+' — share it so their team can sign up.');
 setForm({name:'',accent:'#2563eb',jobs_enabled:true});
 load();
 }catch(e){setMsg('Error: '+e.message);}
 setBusy(false);
 }
 return h('div',{className:'content'},
-h('div',{className:'section-header'},h('h2',{className:'section-title'},'Platform â Companies')),
+h('div',{className:'section-header'},h('h2',{className:'section-title'},'Platform — Companies')),
 h(CompanyProfile,{profile}),
 h('div',{className:'card',style:{marginBottom:16}},
 h('div',{className:'form-group'},h('label',{className:'label'},'Company name'),h('input',{className:'input',value:form.name,onChange:e=>setForm({...form,name:e.target.value}),placeholder:'Acme Mailbox Repair'})),
@@ -2003,13 +2003,13 @@ h('button',{className:'btn btn-primary btn-block',onClick:create,disabled:busy},
 h('div',{className:'section-header'},h('h2',{className:'section-title'},'Companies')),
 loading?h('div',{className:'loading'},'Loading...'):
 (cos.length?cos.map(c=>h('div',{key:c.id,className:'list-item'},
-h('div',null,h('div',{className:'list-item-title'},c.name),h('div',{className:'list-item-sub'},'Code: '+(c.join_code||'â')+' Â· '+(c.jobs_enabled!==false?'Full':'Estimates only'))),
+h('div',null,h('div',{className:'list-item-title'},c.name),h('div',{className:'list-item-sub'},'Code: '+(c.join_code||'—')+' · '+(c.jobs_enabled!==false?'Full':'Estimates only'))),
 h('span',{className:'badge',style:{background:c.accent||'#2563eb',color:'#fff'}},c.accent||'#2563eb')
 )):h('div',{className:'card'},'No companies yet.'))
 );
 }
 
-// ââ AUTH GATE âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ── AUTH GATE ─────────────────────────────────────────────────────────────
 function AuthGate(){
 const [session,setSession]=useState(null);
 const [profile,setProfile]=useState(null);
@@ -2053,13 +2053,13 @@ return ()=>{active=false;listener.subscription.unsubscribe();};
 
 if(loading) return h('div',{className:'loading'},'Loading...');
 if(!session) return h(Login,null);
-if(!profile) return h('div',{className:'loading'},'Setting up your profileâ¦');
+if(!profile) return h('div',{className:'loading'},'Setting up your profile…');
 // Signed in but not attached to a company (bad/blank company code at signup,
-// and not the platform owner) â block until an admin fixes it.
+// and not the platform owner) — block until an admin fixes it.
 if(!profile.company_id && !profile.is_platform)
 return h('div',{className:'login-wrap'},h('div',{className:'login-card'},
 h('div',{className:'login-logo'},'Estimator'),
-h('div',{className:'alert alert-info',style:{marginTop:12}},'Your account isnât linked to a company yet. Ask your admin for the correct company code, then sign up again â or have them add you.'),
+h('div',{className:'alert alert-info',style:{marginTop:12}},'Your account isn’t linked to a company yet. Ask your admin for the correct company code, then sign up again — or have them add you.'),
 h('button',{className:'btn btn-ghost btn-block',style:{marginTop:8},onClick:()=>sb.auth.signOut()},'Sign Out')
 ));
 return h(App,{profile,company,onLogout:()=>sb.auth.signOut()});
