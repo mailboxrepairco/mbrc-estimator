@@ -72,7 +72,7 @@ function hasOv(d){return d&&d.total_override!=null&&d.total_override!==""&&!isNa
 function tot(d){return hasOv(d)?parseFloat(d.total_override):sub(d)+tax(d)}
 
 async function init(){
-  const p=new URLSearchParams(location.search);let data,error,type,token,tbl;const __ps=(location.pathname.match(/\/q\/([^\/?#]+)/)||[])[1];if(__ps){const _s=await db.rpc('get_shared_by_slug',{p_slug:decodeURIComponent(__ps)});data=_s.data;error=_s.error;if(data){type=data.record_type||'estimate';token=data.share_token;tbl=type==='invoice'?'invoices':'estimates';}}else{token=p.get('token');type=p.get('type')||'estimate';if(!token){show('err','Invalid link â no token found.');return}tbl=type==='invoice'?'invoices':'estimates';let _r=await db.rpc(tbl==='invoices'?'get_shared_invoice':'get_shared_estimate',{tok:token}).single();if(_r.error||!_r.data){tbl=tbl==='invoices'?'estimates':'invoices';type=type==='invoice'?'estimate':'invoice';_r=await db.rpc(tbl==='invoices'?'get_shared_invoice':'get_shared_estimate',{tok:token}).single();}data=_r.data;error=_r.error;}
+  const p=new URLSearchParams(location.search);let data,error,type,token,tbl;const __ps=(location.pathname.match(/\/q\/([^\/?#]+)/)||[])[1];if(__ps){const _s=await db.rpc('get_shared_by_slug',{p_slug:decodeURIComponent(__ps)});data=_s.data;error=_s.error;if(data){type=data.record_type||'estimate';token=data.share_token;tbl=type==='invoice'?'invoices':'estimates';}}else{token=p.get('token');type=p.get('type')||'estimate';if(!token){show('err','Invalid link — no token found.');return}tbl=type==='invoice'?'invoices':'estimates';let _r=await db.rpc(tbl==='invoices'?'get_shared_invoice':'get_shared_estimate',{tok:token}).single();if(_r.error||!_r.data){tbl=tbl==='invoices'?'estimates':'invoices';type=type==='invoice'?'estimate':'invoice';_r=await db.rpc(tbl==='invoices'?'get_shared_invoice':'get_shared_estimate',{tok:token}).single();}data=_r.data;error=_r.error;}
   if(error||!data){show("err","Document not found or link expired.");return}
   try{
     await db.from(tbl).update({viewed_at:Date.now(),view_count:(data.view_count||0)+1}).eq("share_token",token);
@@ -99,7 +99,7 @@ function render(d,type,token,brand){
       </div>
       <div class="g2">
         <div><div class="lbl">From</div><div class="val">The Mailbox Repair CO</div><div style="font-size:12px;color:#64748b">817-592-6678</div><div style="font-size:12px;color:#64748b">Office@themailboxrepairco.com</div></div>
-        <div><div class="lbl">Bill To</div><div class="val">${d.customer_name||"â"}</div>${d.customer_address?`<div style="font-size:12px;color:#64748b">${d.customer_address}</div>`:""} ${d.customer_phone?`<div style="font-size:12px;color:#64748b">${d.customer_phone}</div>`:""} ${d.customer_email?`<div style="font-size:12px;color:#64748b">${d.customer_email}</div>`:""}</div>
+        <div><div class="lbl">Bill To</div><div class="val">${d.customer_name||"—"}</div>${d.customer_address?`<div style="font-size:12px;color:#64748b">${d.customer_address}</div>`:""} ${d.customer_phone?`<div style="font-size:12px;color:#64748b">${d.customer_phone}</div>`:""} ${d.customer_email?`<div style="font-size:12px;color:#64748b">${d.customer_email}</div>`:""}</div>
       </div>
     </div>
     <div class="card">
@@ -109,7 +109,7 @@ function render(d,type,token,brand){
              <div style="filter:blur(6px);user-select:none;pointer-events:none" aria-hidden="true"><table><thead><tr><th>Description</th><th>Qty</th><th>Price</th><th style="text-align:right">Total</th></tr></thead><tbody>${items.map(i=>`<tr><td>${i.description||""}</td><td>${i.qty||1}</td><td>${money(i.price)}</td><td style="text-align:right;font-weight:700">${money((parseFloat(i.qty)||0)*(parseFloat(i.price)||0))}</td></tr>`).join("")}</tbody></table></div>
              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center">
                <div style="background:rgba(255,255,255,.92);border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;box-shadow:0 4px 16px #00000022;max-width:340px">
-                 <div style="font-size:28px">ð</div>
+                 <div style="font-size:28px">🔒</div>
                  <div style="font-size:14px;font-weight:800;color:#0f172a;margin-top:6px">Full line-item estimate locked</div>
                  <div style="font-size:13px;color:#475569;margin-top:5px;line-height:1.5">Please sign the work agreement below to release the full line-item estimate.</div>
                </div>
@@ -125,15 +125,15 @@ function render(d,type,token,brand){
       </div>
     </div>
     ${d.notes?`<div class="card"><div class="lbl">Notes</div><div style="font-size:13px;margin-top:6px;color:#475569;white-space:pre-wrap">${d.notes}</div></div>`:""}
-    ${photos.length>0?`<div class="card"><div class="lbl">Photos (${photos.length})</div><div class="pgrid">${photos.map(p=>`<div><img src="${p.url||p.data}" alt="${p.caption||p.label||""}"/>${(p.label||p.caption)?`<div class="plbl">${p.label||""}${p.caption?(p.label?" â ":"")+p.caption:""}</div>`:""}</div>`).join("")}</div></div>`:""}
+    ${photos.length>0?`<div class="card"><div class="lbl">Photos (${photos.length})</div><div class="pgrid">${photos.map(p=>`<div><img src="${p.url||p.data}" alt="${p.caption||p.label||""}"/>${(p.label||p.caption)?`<div class="plbl">${p.label||""}${p.caption?(p.label?" — ":"")+p.caption:""}</div>`:""}</div>`).join("")}</div></div>`:""}
     ${d.signature?`<div class="card"><div class="lbl">Customer Signature</div><img src="${d.signature}" alt="Signature" style="max-width:100%;border:1px solid #e2e8f0;border-radius:6px;margin-top:8px"/>${d.signed_at?`<div style="font-size:11px;color:#64748b;margin-top:6px">Signed ${new Date(d.signed_at).toLocaleString()}</div>`:""}</div>`:""}
     ${d.contract_text&&isE?`<div class="card"><div class="lbl">Terms & Conditions</div><pre style="font-size:11px;color:#475569;white-space:pre-wrap;margin-top:8px;font-family:inherit;line-height:1.6">${d.contract_text}</pre></div>`:""}
     <div class="card noprint" id="actions">
-      ${isE&&d.status!=="Approved"?`<button class="sign" id="appBtn" onclick="openSign('estimates','${token}',true)">âï¸ Sign & Approve Estimate</button>`:""}
-      ${isE&&d.status==="Approved"?`<div style="text-align:center;padding:14px;background:#dcfce7;border-radius:10px;color:#15803d;font-weight:700;font-size:15px">â Estimate Approved${d.signed_by?` â signed by ${d.signed_by}`:""}. We will be in touch!</div>`:""}
-      <button class="prt" onclick="window.print()">ð¨ï¸ Print / Save as PDF</button>
+      ${isE&&d.status!=="Approved"?`<button class="sign" id="appBtn" onclick="openSign('estimates','${token}',true)">✍️ Sign & Approve Estimate</button>`:""}
+      ${isE&&d.status==="Approved"?`<div style="text-align:center;padding:14px;background:#dcfce7;border-radius:10px;color:#15803d;font-weight:700;font-size:15px">✅ Estimate Approved${d.signed_by?` — signed by ${d.signed_by}`:""}. We will be in touch!</div>`:""}
+      <button class="prt" onclick="window.print()">🖨️ Print / Save as PDF</button>
     </div>
-    <div class="ft">The Mailbox Repair CO &nbsp;Â·&nbsp; 817-592-6678 &nbsp;Â·&nbsp; Office@themailboxrepairco.com<br/>DFW Metroplex &nbsp;Â·&nbsp; themailboxrepairco.com</div>
+    <div class="ft">The Mailbox Repair CO &nbsp;·&nbsp; 817-592-6678 &nbsp;·&nbsp; Office@themailboxrepairco.com<br/>DFW Metroplex &nbsp;·&nbsp; themailboxrepairco.com</div>
   `;
 }
 
@@ -141,9 +141,9 @@ async function approve(token){
   const btn=document.getElementById("appBtn");
   if(!btn)return;btn.disabled=true;btn.textContent="Approving...";
   await db.from("estimates").update({status:"Approved"}).eq("share_token",token);
-  await db.from("notifications").insert({id:crypto.randomUUID(),type:"approved",message:"Customer APPROVED the estimate! ð",timestamp:Date.now(),read:false});
-  btn.className="approve ok";btn.textContent="â Approved!";
-  setTimeout(()=>{const a=document.getElementById("actions");if(a)a.innerHTML='<div style="text-align:center;padding:16px;background:#dcfce7;border-radius:10px;color:#15803d;font-weight:700;font-size:15px">â Estimate Approved â We will be in touch soon!</div><button class="prt" onclick="window.print()">ð¨ï¸ Print / Save as PDF</button>';},1500);
+  await db.from("notifications").insert({id:crypto.randomUUID(),type:"approved",message:"Customer APPROVED the estimate! 🎉",timestamp:Date.now(),read:false});
+  btn.className="approve ok";btn.textContent="✅ Approved!";
+  setTimeout(()=>{const a=document.getElementById("actions");if(a)a.innerHTML='<div style="text-align:center;padding:16px;background:#dcfce7;border-radius:10px;color:#15803d;font-weight:700;font-size:15px">✅ Estimate Approved — We will be in touch soon!</div><button class="prt" onclick="window.print()">🖨️ Print / Save as PDF</button>';},1500);
 }
 
 function openSign(tbl,token,isEstimate){
@@ -152,7 +152,7 @@ function openSign(tbl,token,isEstimate){
     '<div class="modal">'
     +'<div class="mtitle">'+(isEstimate?"Sign &amp; Approve":"Sign to Accept")+'</div>'
     +'<div class="msub">Draw your signature or type your name. This is your legal e-signature.</div>'
-    +'<div class="stab"><button id="tabDraw" class="on">âï¸ Draw</button><button id="tabType">â¨ï¸ Type</button></div>'
+    +'<div class="stab"><button id="tabDraw" class="on">✍️ Draw</button><button id="tabType">⌨️ Type</button></div>'
     +'<div id="paneDraw"><canvas id="sigCanvas" class="sigpad"></canvas><div style="text-align:right;margin-top:6px"><button class="mclear" id="clearBtn">Clear</button></div></div>'
     +'<div id="paneType" style="display:none"><div id="typePrev" class="typrev">Your Name</div></div>'
     +'<div class="mlbl">Full Legal Name</div>'
@@ -195,7 +195,7 @@ function openSign(tbl,token,isEstimate){
       dataUrl=c.toDataURL("image/png");
     }
     var btn=this;btn.disabled=true;btn.textContent="Saving...";
-    // Save via SECURITY DEFINER RPC â RLS blocks direct table writes from the
+    // Save via SECURITY DEFINER RPC — RLS blocks direct table writes from the
     // public/anon key (they return 200 with 0 rows and NO error, which silently
     // dropped every customer signature). The RPC bypasses RLS and also inserts
     // the "signed" notification server-side. Success = a row is returned.
@@ -226,7 +226,7 @@ init();
   var inv;
   var slug=(location.pathname.match(/\/q\/([^\/?#]+)/)||[])[1];
   if(slug){
-    // New slug format â load by slug
+    // New slug format — load by slug
     try{
       var sr=await db.rpc('get_shared_by_slug',{p_slug:decodeURIComponent(slug)});
       inv=sr&&sr.data;
